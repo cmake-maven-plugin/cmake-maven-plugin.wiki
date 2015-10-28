@@ -1,4 +1,4 @@
-## CMake-Maven-Project
+## Introduction
 
 A Maven project for the CMake build system.
 
