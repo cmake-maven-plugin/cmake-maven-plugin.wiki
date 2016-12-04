@@ -1,5 +1,3 @@
-# Ubuntu 16.10 (32bit and 64bit)
-
 1. You will need to repeat these instructions twice: once for 32-bit, and once for 64-bit.
 2. Download the ISOs from http://releases.ubuntu.com/16.10/ubuntu-16.10-desktop-i386.iso.torrent and http://releases.ubuntu.com/16.10/ubuntu-16.10-desktop-amd64.iso.torrent
 3. VMWare Workstation configuration
