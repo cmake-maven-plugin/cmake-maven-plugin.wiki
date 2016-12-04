@@ -95,38 +95,58 @@
 	```
 18. Copy GPG private key (used for signing releases) into guest, and run:
 `gpg --import private.key`
-19. Add a "SSH user with private key" credential in Jenkins with id "github".
+19. Add a "Username with password" global credential in Jenkins with id "github". You can generate a Jenkins-specific password in Github using the "Personal access tokens" feature.
 20. Add the public key to Github, if you haven't already: https://help.github.com/articles/adding-a-new-ssh-key-to-your-github-account/
 21. Install JDK8 update 112 from http://www.oracle.com/technetwork/java/javase/downloads/index.html
-22. Add the following profile to any Maven project you wish to deploy/release to Maven Central:
+22. Add the following to any Maven project you wish to deploy/release to Maven Central:
 
 	```
-	settings.xml
-	<profile>
-	    <id>sonatype-oss-release</id>
-	    <build>
-		<plugins>
-		    <plugin>
-			<groupId>org.apache.maven.plugins</groupId>
-			<artifactId>maven-gpg-plugin</artifactId>
-			<version>1.6</version>
-			<executions>
-			    <execution>
-				<id>sign-artifacts</id>
-				<phase>verify</phase>
-				<goals>
-				    <goal>sign</goal>
-				</goals>
-				<configuration>
-				    <!-- See https://maven.apache.org/guides/mini/guide-encryption.html -->
-				    <passphraseServerId>gpg.passphrase</passphraseServerId>
-				</configuration>
-			    </execution>
-			</executions>
-		    </plugin>
-		</plugins>
-	    </build>
-	</profile>
+	<parent>
+	    <groupId>org.sonatype.oss</groupId>
+	    <artifactId>oss-parent</artifactId>
+	    <version>9</version>
+	</parent>
+	[...]
+	<pluginManagement>
+	    <plugin>
+		<groupId>org.sonatype.plugins</groupId>
+		<artifactId>nexus-staging-maven-plugin</artifactId>
+		<version>1.6.7</version>
+		<extensions>true</extensions>
+		<configuration>
+		    <serverId>sonatype-nexus-staging</serverId>
+		    <nexusUrl>https://oss.sonatype.org/</nexusUrl>
+		</configuration>
+	    </plugin>
+	</pluginManagement>
+	[...]
+	<profiles>
+	    <profile>
+		<id>sonatype-oss-release</id>
+		<build>
+		    <plugins>
+			<plugin>
+			    <groupId>org.apache.maven.plugins</groupId>
+			    <artifactId>maven-gpg-plugin</artifactId>
+			    <version>1.6</version>
+			    <executions>
+				<execution>
+				    <id>sign-artifacts</id>
+					<phase>verify</phase>
+				    <goals>
+					<goal>sign</goal>
+				    </goals>
+				    <configuration>
+					<!-- https://maven.apache.org/guides/mini/guide-encryption.html -->
+					<passphraseServerId>gpg.passphrase</passphraseServerId>
+				    </configuration>
+				</execution>
+			    </executions>
+			</plugin>
+		    </plugins>
+		</build>
+	    </profile>
+	</profiles>
 	```
 23. Follow the instructions found at https://maven.apache.org/guides/mini/guide-encryption.html to create C:\Users\builds\.m2\settings-security.xml and add server id "gpg.passphrase" to C:\Users\builds\.m2\settings.xml
 settings.xml
