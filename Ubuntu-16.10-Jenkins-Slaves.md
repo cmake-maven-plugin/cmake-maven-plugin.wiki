@@ -24,106 +24,110 @@
   14. Boot the virtual machine and let VMWare complete the installation.
 4. Log into the system.
 5. Open a new terminal and run:
-```
-sudo chmod u+w /etc/sudoers
-sudo tee -a /etc/sudoers <<EOF
-builds ALL=(root)NOPASSWD:/usr/bin/apt-get
-EOF
- 
-sudo apt-get update
-sudo apt-get upgrade -y
- 
-sudo apt-get install openssh-server git -y
-  
-# https://wiki.archlinux.org/index.php/GnuPG#Unattended_passphrase
-sudo tee -a ~/.gnupg/gpg-agent.conf <<EOF
-allow-loopback-pinentry
-EOF
- 
-sudo tee -a ~/.gnupg/gpg.conf <<EOF
-pinentry-mode loopback
-EOF
-  
-# Add github to trusted hosts: http://stackoverflow.com/a/29380765/14731````
-mkdir -p ~/.ssh````
-ssh-keyscan -t rsa github.com >> ~/.ssh/known_hosts
-```
+
+	```
+	sudo chmod u+w /etc/sudoers
+	sudo tee -a /etc/sudoers <<EOF
+	builds ALL=(root)NOPASSWD:/usr/bin/apt-get
+	EOF
+
+	sudo apt-get update
+	sudo apt-get upgrade -y
+
+	sudo apt-get install openssh-server git -y
+
+	# https://wiki.archlinux.org/index.php/GnuPG#Unattended_passphrase
+	sudo tee -a ~/.gnupg/gpg-agent.conf <<EOF
+	allow-loopback-pinentry
+	EOF
+
+	sudo tee -a ~/.gnupg/gpg.conf <<EOF
+	pinentry-mode loopback
+	EOF
+
+	# Add github to trusted hosts: http://stackoverflow.com/a/29380765/14731````
+	mkdir -p ~/.ssh````
+	ssh-keyscan -t rsa github.com >> ~/.ssh/known_hosts
+	```
 6. Copy GPG private key (used for signing releases) into the guest, and run:
 `gpg --import private.key`
 7. Add a "SSH user with private key" credential in Jenkins with id "github".
 8. Add the public key to Github, if you haven't already: https://help.github.com/articles/adding-a-new-ssh-key-to-your-github-account/
 9. Download JDK 8, 32-bit and 64-bit tar.gz packages from http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html
 10. Unpack into ~/jdk1.8.0_112 and run:
-```
-# Source: http://askubuntu.com/questions/56104/how-can-i-install-sun-oracles-proprietary-java-jdk-6-7-8-or-jre/55960#55960
-sudo mkdir -p /usr/lib/jvm
-sudo mv ~/jdk1.8.0_112/ /usr/lib/jvm/jdk1.8.0_112
- 
-# Use a priority of 2000, otherwise OpenJDK installation will replace our symbolic links.
-sudo update-alternatives --install "/usr/bin/java" "java" "/usr/lib/jvm/jdk1.8.0_112/bin/java" 2000
-sudo update-alternatives --install "/usr/bin/javac" "javac" "/usr/lib/jvm/jdk1.8.0_112/bin/javac" 2000
-sudo update-alternatives --install "/usr/bin/javaws" "javaws" "/usr/lib/jvm/jdk1.8.0_112/bin/javaws" 2000
-  
-sudo chmod a+x /usr/bin/java
-sudo chmod a+x /usr/bin/javac
-sudo chmod a+x /usr/bin/javaws
-sudo chown -R root:root /usr/lib/jvm/jdk1.8.0_112
-```
+
+	```
+	# Source: http://askubuntu.com/questions/56104/how-can-i-install-sun-oracles-proprietary-java-jdk-6-7-8-or-jre/55960#55960
+	sudo mkdir -p /usr/lib/jvm
+	sudo mv ~/jdk1.8.0_112/ /usr/lib/jvm/jdk1.8.0_112
+
+	# Use a priority of 2000, otherwise OpenJDK installation will replace our symbolic links.
+	sudo update-alternatives --install "/usr/bin/java" "java" "/usr/lib/jvm/jdk1.8.0_112/bin/java" 2000
+	sudo update-alternatives --install "/usr/bin/javac" "javac" "/usr/lib/jvm/jdk1.8.0_112/bin/javac" 2000
+	sudo update-alternatives --install "/usr/bin/javaws" "javaws" "/usr/lib/jvm/jdk1.8.0_112/bin/javaws" 2000
+
+	sudo chmod a+x /usr/bin/java
+	sudo chmod a+x /usr/bin/javac
+	sudo chmod a+x /usr/bin/javaws
+	sudo chown -R root:root /usr/lib/jvm/jdk1.8.0_112
+	```
 11. Add the following profile to any Maven project you wish to deploy/release to Maven Central:
-```
-settings.xml
-<profile>
-    <id>sonatype-oss-release</id>
-    <build>
-        <plugins>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-gpg-plugin</artifactId>
-                <version>1.6</version>
-                <executions>
-                    <execution>
-                        <id>sign-artifacts</id>
-                        <phase>verify</phase>
-                        <goals>
-                            <goal>sign</goal>
-                        </goals>
-                        <configuration>
-                            <!-- See https://maven.apache.org/guides/mini/guide-encryption.html -->
-                            <passphraseServerId>gpg.passphrase</passphraseServerId>
-                        </configuration>
-                    </execution>
-                </executions>
-            </plugin>
-        </plugins>
-    </build>
-</profile>
-```
+
+	```
+	settings.xml
+	<profile>
+	    <id>sonatype-oss-release</id>
+	    <build>
+		<plugins>
+		    <plugin>
+			<groupId>org.apache.maven.plugins</groupId>
+			<artifactId>maven-gpg-plugin</artifactId>
+			<version>1.6</version>
+			<executions>
+			    <execution>
+				<id>sign-artifacts</id>
+				<phase>verify</phase>
+				<goals>
+				    <goal>sign</goal>
+				</goals>
+				<configuration>
+				    <!-- See https://maven.apache.org/guides/mini/guide-encryption.html -->
+				    <passphraseServerId>gpg.passphrase</passphraseServerId>
+				</configuration>
+			    </execution>
+			</executions>
+		    </plugin>
+		</plugins>
+	    </build>
+	</profile>
+	```
 12. Follow the instructions found at https://maven.apache.org/guides/mini/guide-encryption.html to create C:\Users\builds\.m2\settings-security.xml and add server id "gpg.passphrase" to C:\Users\builds\.m2\settings.xml
 settings.xml
-```
-<settings xmlns="http://maven.apache.org/SETTINGS/1.0.0"
-    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-    xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.0.0 http://maven.apache.org/xsd/settings-1.0.0.xsd">
-[...]
-<servers>
-    [...]
-    <server>
-        <id>gpg.passphrase</id>
-        <passphrase>{encryptedPasswordForSigning}</passphrase>
-    </server>
-    <server>
-        <id>sonatype-nexus-snapshots</id>
-        <username>sonatypeUsername</username>
-        <password>{encryptedPasswordForSonatype}</password>
-    </server>
-    <server>
-        <id>sonatype-nexus-staging</id>
-        <username>sonatypeUsername</username>
-        <password>{encryptedPasswordForSonatype}</password>
-    </server>
-</servers>
-</settings>
-```
+
+	```
+	<settings xmlns="http://maven.apache.org/SETTINGS/1.0.0"
+	    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	    xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.0.0 http://maven.apache.org/xsd/settings-1.0.0.xsd">
+	[...]
+	<servers>
+	    [...]
+	    <server>
+		<id>gpg.passphrase</id>
+		<passphrase>{encryptedPasswordForSigning}</passphrase>
+	    </server>
+	    <server>
+		<id>sonatype-nexus-snapshots</id>
+		<username>sonatypeUsername</username>
+		<password>{encryptedPasswordForSonatype}</password>
+	    </server>
+	    <server>
+		<id>sonatype-nexus-staging</id>
+		<username>sonatypeUsername</username>
+		<password>{encryptedPasswordForSonatype}</password>
+	    </server>
+	</servers>
+	</settings>
+	```
 13. Assign the VM a static IP (e.g. configure the router to assign its mac address to a static DHCP address)
 14. Mark this node temporarily offline in Jenkins to prevent it from creating new files.
 15. Clean up any temporary files (e.g. ~/Downloads, ~/.jenkins, Trash can), reboot the OS once (to clear the temporary directory), then shut down and create a VM snapshot. This will shrink the snapshot size.
