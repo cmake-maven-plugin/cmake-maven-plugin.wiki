@@ -1,0 +1,141 @@
+# Ubuntu 16.10 (32bit and 64bit)
+
+1. You will need to repeat these instructions twice: once for 32-bit, and once for 64-bit.
+2. Download the ISOs from http://releases.ubuntu.com/16.10/ubuntu-16.10-desktop-i386.iso.torrent and http://releases.ubuntu.com/16.10/ubuntu-16.10-desktop-amd64.iso.torrent
+3. VMWare Workstation configuration
+  1. Create a new virtual machine.
+  2. Typical configuration.
+  3. Install from ISO
+  4. Set "Full name, User name, Password, Confirm" fields to "builds"
+  5. Store virtual disk as a single file
+  6. Uncheck "Power on this virtual machine after creation".
+  7. Finish
+  8. Right click on the created VM, Settings
+    1. Processors, Number of cores per processor = <the number of cores your computer has, minus one>
+    2. Network adapter = Bridged, replicate physical network connection state.
+    3. Remove the floppy disk.
+    4. In the options tab, VMWare Tools, Check "Synchronize guest time with host" and "Update automatically"
+    5. Okay
+  9. Locate the VMX file on disk by hovering the mouse over the machine name
+  10. Open the VMX file in a text editor.
+  11. Add **cpuid.1.eax = "0000:0000:0000:0001:0000:0110:1010:0101"** to avoid a kernel panic ("Guest OS has disabled the CPU, Please power down or restart"). Source: http://askubuntu.com/a/841283/23678
+  12. Add **bios.bootdelay = 5000** to introduce a delay every time the machine boots up.
+  13. Save and close the file.
+  14. Boot the virtual machine and let VMWare complete the installation.
+4. Log into the system.
+5. Open a new terminal and run:
+```
+sudo chmod u+w /etc/sudoers
+sudo tee -a /etc/sudoers <<EOF
+builds ALL=(root)NOPASSWD:/usr/bin/apt-get
+EOF
+ 
+sudo apt-get update
+sudo apt-get upgrade -y
+ 
+sudo apt-get install openssh-server git -y
+  
+# https://wiki.archlinux.org/index.php/GnuPG#Unattended_passphrase
+sudo tee -a ~/.gnupg/gpg-agent.conf <<EOF
+allow-loopback-pinentry
+EOF
+ 
+sudo tee -a ~/.gnupg/gpg.conf <<EOF
+pinentry-mode loopback
+EOF
+  
+# Add github to trusted hosts: http://stackoverflow.com/a/29380765/14731````
+mkdir -p ~/.ssh````
+ssh-keyscan -t rsa github.com >> ~/.ssh/known_hosts
+```
+6. Copy GPG private key (used for signing releases) into the guest, and run:
+`gpg --import private.key`
+7. Add a "SSH user with private key" credential in Jenkins with id "github".
+8. Add the public key to Github, if you haven't already: https://help.github.com/articles/adding-a-new-ssh-key-to-your-github-account/
+9. Download JDK 8, 32-bit and 64-bit tar.gz packages from http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html
+10. Unpack into ~/jdk1.8.0_112 and run:
+```
+# Source: http://askubuntu.com/questions/56104/how-can-i-install-sun-oracles-proprietary-java-jdk-6-7-8-or-jre/55960#55960
+sudo mkdir -p /usr/lib/jvm
+sudo mv ~/jdk1.8.0_112/ /usr/lib/jvm/jdk1.8.0_112
+ 
+# Use a priority of 2000, otherwise OpenJDK installation will replace our symbolic links.
+sudo update-alternatives --install "/usr/bin/java" "java" "/usr/lib/jvm/jdk1.8.0_112/bin/java" 2000
+sudo update-alternatives --install "/usr/bin/javac" "javac" "/usr/lib/jvm/jdk1.8.0_112/bin/javac" 2000
+sudo update-alternatives --install "/usr/bin/javaws" "javaws" "/usr/lib/jvm/jdk1.8.0_112/bin/javaws" 2000
+  
+sudo chmod a+x /usr/bin/java
+sudo chmod a+x /usr/bin/javac
+sudo chmod a+x /usr/bin/javaws
+sudo chown -R root:root /usr/lib/jvm/jdk1.8.0_112
+```
+11. Add the following profile to any Maven project you wish to deploy/release to Maven Central:
+```
+settings.xml
+<profile>
+    <id>sonatype-oss-release</id>
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-gpg-plugin</artifactId>
+                <version>1.6</version>
+                <executions>
+                    <execution>
+                        <id>sign-artifacts</id>
+                        <phase>verify</phase>
+                        <goals>
+                            <goal>sign</goal>
+                        </goals>
+                        <configuration>
+                            <!-- See https://maven.apache.org/guides/mini/guide-encryption.html -->
+                            <passphraseServerId>gpg.passphrase</passphraseServerId>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</profile>
+```
+12. Follow the instructions found at https://maven.apache.org/guides/mini/guide-encryption.html to create C:\Users\builds\.m2\settings-security.xml and add server id "gpg.passphrase" to C:\Users\builds\.m2\settings.xml
+settings.xml
+```
+<settings xmlns="http://maven.apache.org/SETTINGS/1.0.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.0.0 http://maven.apache.org/xsd/settings-1.0.0.xsd">
+[...]
+<servers>
+    [...]
+    <server>
+        <id>gpg.passphrase</id>
+        <passphrase>{encryptedPasswordForSigning}</passphrase>
+    </server>
+    <server>
+        <id>sonatype-nexus-snapshots</id>
+        <username>sonatypeUsername</username>
+        <password>{encryptedPasswordForSonatype}</password>
+    </server>
+    <server>
+        <id>sonatype-nexus-staging</id>
+        <username>sonatypeUsername</username>
+        <password>{encryptedPasswordForSonatype}</password>
+    </server>
+</servers>
+</settings>
+```
+13. Assign the VM a static IP (e.g. configure the router to assign its mac address to a static DHCP address)
+14. Mark this node temporarily offline in Jenkins to prevent it from creating new files.
+15. Clean up any temporary files (e.g. ~/Downloads, ~/.jenkins, Trash can), reboot the OS once (to clear the temporary directory), then shut down and create a VM snapshot. This will shrink the snapshot size.
+16. Maven configuration → Global Tool Configuration → Git → Install automatically → shell command → label = "linux", command = "sudo apt-get install git -y", Tool home = "/usr/bin/git"
+17. Create a new Node in Jenkins
+Type = Permanent Agent
+  1. Remote root directory = /home/builds/.jenkins
+  2. On 32-bit VM
+    1. Labels = linux i386
+  3. On 64-bit VM
+    1. Labels = linux amd64
+  4. Launch method = Launch slave agents on Unix machines via SSH
+  5. Host = <The node's static ip>
+  6. Tool Locations:
+    1. JAVA_HOME=/usr/lib/jvm/jdk1.8.0_112
