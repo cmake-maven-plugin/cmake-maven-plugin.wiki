@@ -97,7 +97,7 @@
 `gpg --import private.key`
 19. Add a "Username with password" global credential in Jenkins with id "github". You can generate a Jenkins-specific password in Github using the "Personal access tokens" feature.
 20. Add the public key to Github, if you haven't already: https://help.github.com/articles/adding-a-new-ssh-key-to-your-github-account/
-21. Install JDK8 update 112 from http://www.oracle.com/technetwork/java/javase/downloads/index.html
+21. Install JDK8 update 121 from http://www.oracle.com/technetwork/java/javase/downloads/index.html
 22. Add the following to any Maven project you wish to deploy/release to Maven Central:
 
 	```
@@ -148,8 +148,7 @@
 	    </profile>
 	</profiles>
 	```
-23. Follow the instructions found at https://maven.apache.org/guides/mini/guide-encryption.html to create C:\Users\builds\.m2\settings-security.xml and add server id "gpg.passphrase" to C:\Users\builds\.m2\settings.xml
-settings.xml
+23. Follow the instructions found at https://maven.apache.org/guides/mini/guide-encryption.html to create ~/.m2/settings-security.xml and add server id "gpg.passphrase" to ~/.m2/settings.xml
 
 	```
 	<settings xmlns="http://maven.apache.org/SETTINGS/1.0.0"
@@ -190,7 +189,7 @@ settings.xml
   3. Tool home = "/usr/bin/git"
 29. Create a new Node in Jenkins
   1. Node should have the following Tool Locations:
-    1. JAVA_HOME=/Library/Java/JavaVirtualMachines/jdk1.8.0_112.jdk/Contents/Home. If this changes, you can invoke "/usr/libexec/java_home" to get the current value.
+    1. JAVA_HOME=/Library/Java/JavaVirtualMachines/jdk1.8.0_121.jdk/Contents/Home. If this changes, you can invoke "/usr/libexec/java_home" to get the current value.
   2. Wait for user to login before allowing Jenkins to execute any jobs
     1. Install the [Slave Setup plugin](https://wiki.jenkins-ci.org/display/JENKINS/Slave+Setup+Plugin)
     2. Under "Configure System" subsection "Slave Setups" add a new entry
