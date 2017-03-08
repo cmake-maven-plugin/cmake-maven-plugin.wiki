@@ -158,6 +158,6 @@ Type = Permanent Agent
   3. On 64-bit VM
     1. Labels = linux amd64
   4. Launch method = Launch slave agents on Unix machines via SSH
-  5. Host = <The node's static ip>
+  5. Host = `<The node's static ip>`
   6. Tool Locations:
     1. JAVA_HOME=/usr/lib/jvm/jdk1.8.0_112
