@@ -33,7 +33,7 @@
 	sudo apt-get install openssh-server git -y
 
 	# https://wiki.archlinux.org/index.php/GnuPG#Unattended_passphrase
-        mkdir -p ~/.gnupg
+	mkdir -p ~/.gnupg
 	sudo tee -a ~/.gnupg/gpg-agent.conf <<EOF
 	allow-loopback-pinentry
 	EOF
