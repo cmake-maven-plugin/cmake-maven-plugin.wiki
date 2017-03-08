@@ -55,7 +55,7 @@
 	tar -xvf jdk-8u121-linux-i586.tar.gz
 
 	# On 64-bit platform
-	tar -xvf jdk-8u121-linux-x64.tar
+	tar -xvf jdk-8u121-linux-x64.tar.gz
 
 	# Source: http://askubuntu.com/questions/56104/how-can-i-install-sun-oracles-proprietary-java-jdk-6-7-8-or-jre/55960#55960
 	sudo mkdir -p /usr/lib/jvm
