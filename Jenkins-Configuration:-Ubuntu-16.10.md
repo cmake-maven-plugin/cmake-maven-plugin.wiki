@@ -9,7 +9,7 @@
   6. Uncheck "Power on this virtual machine after creation".
   7. Finish
   8. Right click on the created VM, Settings
-    1. Processors, Number of cores per processor = <the number of cores your computer has, minus one>
+    1. Processors, Number of cores per processor = `<the number of cores your computer has, minus one>`
     2. Network adapter = Bridged, replicate physical network connection state.
     3. Remove the floppy disk.
     4. In the options tab, VMWare Tools, Check "Synchronize guest time with host" and "Update automatically"
