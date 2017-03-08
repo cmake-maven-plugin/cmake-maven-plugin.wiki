@@ -47,7 +47,7 @@
 	mkdir -p ~/.ssh
 	ssh-keyscan -t rsa github.com >> ~/.ssh/known_hosts
 	```
-6. Copy GPG private key (used for signing releases) into the guest, and run:
+6. Copy GPG private key (used for signing releases) into the guest (e.g. using `scp`), and run:
 `gpg --import private.key`
 7. Add a "Username with password" global credential in Jenkins with id "github". You can generate a Jenkins-specific password in Github using the "Personal access tokens" feature.
 8. Add the public key to Github, if you haven't already: https://help.github.com/articles/adding-a-new-ssh-key-to-your-github-account/
