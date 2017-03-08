@@ -123,8 +123,7 @@
 	</profiles>
 ```
 
-17. Follow the instructions found at https://maven.apache.org/guides/mini/guide-encryption.html to create C:\Users\builds\.m2\settings-security.xml and add server id "gpg.passphrase" to C:\Users\builds\.m2\settings.xml
-settings.xml
+17. Follow the instructions found at https://maven.apache.org/guides/mini/guide-encryption.html to create `C:\Users\builds\.m2\settings-security.xml` and add server id "gpg.passphrase" to `C:\Users\builds\.m2\settings.xml`
 
 	```
 	<settings xmlns="http://maven.apache.org/SETTINGS/1.0.0"
