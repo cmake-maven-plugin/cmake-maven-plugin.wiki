@@ -1,5 +1,5 @@
 1. You will need to repeat these instructions twice: once for 32-bit, and once for 64-bit.
-2. Download the ISOs from http://releases.ubuntu.com/16.10/ubuntu-16.10-desktop-i386.iso.torrent and http://releases.ubuntu.com/16.10/ubuntu-16.10-desktop-amd64.iso.torrent
+2. Download the ISOs from http://releases.ubuntu.com/16.04/ubuntu-16.04.2-server-i386.iso.torrent and http://releases.ubuntu.com/16.04/ubuntu-16.04.2-server-amd64.iso.torrent
 3. VMWare Workstation configuration
   1. Create a new virtual machine.
   2. Typical configuration.
@@ -11,15 +11,13 @@
   8. Right click on the created VM, Settings
     1. Processors, Number of cores per processor = `<the number of cores your computer has, minus one>`
     2. Network adapter = Bridged, replicate physical network connection state.
-    3. Remove the floppy disk.
-    4. In the options tab, VMWare Tools, Check "Synchronize guest time with host" and "Update automatically"
-    5. Okay
+    3. In the options tab, VMWare Tools, Check "Synchronize guest time with host" and "Update automatically"
+    4. Okay
   9. Locate the VMX file on disk by hovering the mouse over the machine name
   10. Open the VMX file in a text editor.
-  11. Add **cpuid.1.eax = "0000:0000:0000:0001:0000:0110:1010:0101"** to avoid a kernel panic ("Guest OS has disabled the CPU, Please power down or restart"). Source: http://askubuntu.com/a/841283/23678
-  12. Add **bios.bootdelay = 5000** to introduce a delay every time the machine boots up.
-  13. Save and close the file.
-  14. Boot the virtual machine and let VMWare complete the installation.
+  11. Add **bios.bootdelay = 5000** to introduce a delay every time the machine boots up.
+  12. Save and close the file.
+  13. Boot the virtual machine and let VMWare complete the installation.
 4. Log into the system.
 5. Open a new terminal and run:
 
