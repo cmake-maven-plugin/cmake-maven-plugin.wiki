@@ -24,7 +24,7 @@
   6. Finish
   7. Right click on the created VM, Settings
     1. Processors = 1
-    2. Number of cores per processor = <the number of cores your computer has, minus one>
+    2. Number of cores per processor = `<the number of cores your computer has, minus one>`
     3. Network adapter = Bridged, replicate physical network connection state.
     4. In the options tab, VMWare Tools, Check "Synchronize guest time with host" and "Update automatically"
     5. Okay
