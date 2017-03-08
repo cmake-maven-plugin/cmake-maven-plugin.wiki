@@ -19,11 +19,9 @@
   12. Add **bios.bootdelay = 5000** to introduce a delay every time the machine boots up.
   13. Save and close the file.
   14. Boot the virtual machine and let VMWare complete the installation.
-4. Log into the system and run `sudo apt-get install openssh-server`
-5. Open an ssh connection and run:
+4. Log into the system and run:
 
 	```
-	sudo sed -i 's/^deb cdrom/# deb cdrom/g' /etc/apt/sources.list
 	sudo chmod u+w /etc/sudoers
 	sudo tee -a /etc/sudoers <<EOF
 	builds ALL=(root)NOPASSWD:/usr/bin/apt-get
@@ -44,12 +42,12 @@
 	mkdir -p ~/.ssh
 	ssh-keyscan -t rsa github.com >> ~/.ssh/known_hosts
 	```
-6. Copy GPG private key (used for signing releases) into the guest (e.g. using `scp`), and run:
+5. Copy GPG private key (used for signing releases) into the guest (e.g. using `scp`), and run:
 `gpg --import private.key`
-7. Add a "Username with password" global credential in Jenkins with id "github". You can generate a Jenkins-specific password in Github using the "Personal access tokens" feature.
-8. Add the public key to Github, if you haven't already: https://help.github.com/articles/adding-a-new-ssh-key-to-your-github-account/
-9. Download JDK 8, 32-bit and 64-bit tar.gz packages from http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html
-10. Copy into guest and run:
+6. Add a "Username with password" global credential in Jenkins with id "github". You can generate a Jenkins-specific password in Github using the "Personal access tokens" feature.
+7. Add the public key to Github, if you haven't already: https://help.github.com/articles/adding-a-new-ssh-key-to-your-github-account/
+8. Download JDK 8, 32-bit and 64-bit tar.gz packages from http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html
+9. Copy into guest and run:
 
 	```
 	tar -xvf jdk-8u121-linux-i586.tar.gz
@@ -68,7 +66,7 @@
 	sudo chmod a+x /usr/bin/javaws
 	sudo chown -R root:root /usr/lib/jvm/jdk1.8.0_121
 	```
-11. Add the following to any Maven project you wish to deploy/release to Maven Central:
+10. Add the following to any Maven project you wish to deploy/release to Maven Central:
 
 	```
 	<parent>
@@ -118,7 +116,7 @@
 		</profile>
 	</profiles>
 	```
-12. Follow the instructions found at https://maven.apache.org/guides/mini/guide-encryption.html to create ~/.m2/settings-security.xml and add server id "gpg.passphrase" to ~/.m2/settings.xml
+11. Follow the instructions found at https://maven.apache.org/guides/mini/guide-encryption.html to create ~/.m2/settings-security.xml and add server id "gpg.passphrase" to ~/.m2/settings.xml
 
 	```
 	<settings xmlns="http://maven.apache.org/SETTINGS/1.0.0"
@@ -144,11 +142,11 @@
 	</servers>
 	</settings>
 	```
-13. Assign the VM a static IP (e.g. configure the router to assign its mac address to a static DHCP address)
-14. Mark this node temporarily offline in Jenkins to prevent it from creating new files.
-15. Clean up any temporary files (e.g. ~/Downloads, ~/.jenkins, Trash can), reboot the OS once (to clear the temporary directory), then shut down and create a VM snapshot. This will shrink the snapshot size.
-16. Maven configuration → Global Tool Configuration → Git → Install automatically → shell command → label = "linux", command = "sudo apt-get install git -y", Tool home = "/usr/bin/git"
-17. Create a new Node in Jenkins
+12. Assign the VM a static IP (e.g. configure the router to assign its mac address to a static DHCP address)
+13. Mark this node temporarily offline in Jenkins to prevent it from creating new files.
+14. Clean up any temporary files (e.g. ~/Downloads, ~/.jenkins, Trash can), reboot the OS once (to clear the temporary directory), then shut down and create a VM snapshot. This will shrink the snapshot size.
+15. Maven configuration → Global Tool Configuration → Git → Install automatically → shell command → label = "linux", command = "sudo apt-get install git -y", Tool home = "/usr/bin/git"
+16. Create a new Node in Jenkins
 Type = Permanent Agent
   1. Remote root directory = /home/builds/.jenkins
   2. On 32-bit VM
