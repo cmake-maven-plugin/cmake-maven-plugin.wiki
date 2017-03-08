@@ -18,10 +18,11 @@
   11. Add **bios.bootdelay = 5000** to introduce a delay every time the machine boots up.
   12. Save and close the file.
   13. Boot the virtual machine and let VMWare complete the installation.
-4. Log into the system.
-5. Open a new terminal and run:
+4. Log into the system and run `sudo apt-get install openssh-server`
+5. Open an ssh connection and run:
 
 	```
+	sudo sed -i 's/^deb cdrom/# deb cdrom/g' /etc/apt/sources.list
 	sudo chmod u+w /etc/sudoers
 	sudo tee -a /etc/sudoers <<EOF
 	builds ALL=(root)NOPASSWD:/usr/bin/apt-get
@@ -30,9 +31,10 @@
 	sudo apt-get update
 	sudo apt-get upgrade -y
 
-	sudo apt-get install openssh-server git -y
+	sudo apt-get install git -y
 
 	# https://wiki.archlinux.org/index.php/GnuPG#Unattended_passphrase
+        mkdir ~/.gnupg
 	sudo tee -a ~/.gnupg/gpg-agent.conf <<EOF
 	allow-loopback-pinentry
 	EOF
@@ -41,8 +43,8 @@
 	pinentry-mode loopback
 	EOF
 
-	# Add github to trusted hosts: http://stackoverflow.com/a/29380765/14731````
-	mkdir -p ~/.ssh````
+	# Add github to trusted hosts: http://stackoverflow.com/a/29380765/14731
+	mkdir -p ~/.ssh
 	ssh-keyscan -t rsa github.com >> ~/.ssh/known_hosts
 	```
 6. Copy GPG private key (used for signing releases) into the guest, and run:
