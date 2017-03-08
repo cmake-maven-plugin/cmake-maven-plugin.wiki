@@ -34,7 +34,7 @@
 	sudo apt-get install git -y
 
 	# https://wiki.archlinux.org/index.php/GnuPG#Unattended_passphrase
-        mkdir ~/.gnupg
+        mkdir -p ~/.gnupg
 	sudo tee -a ~/.gnupg/gpg-agent.conf <<EOF
 	allow-loopback-pinentry
 	EOF
