@@ -36,7 +36,7 @@
   25. Install VMWare Tools and reboot.
 5. Place user configuration (e.g. Maven, Git) relative to C:\Users\Builds directory
 6. Install GPG from https://www.gpg4win.org/download.html
-7. Install JDK 1.8.0_112, both 32-bit and 64-bit versions, from http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html
+7. Install JDK 1.8.0_121, both 32-bit and 64-bit versions, from http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html
 8. Save the following text into jenkins.reg and run it:
 
 	```
@@ -160,8 +160,8 @@
   4. Launch method = Launch Agent via Java Web Start
   5. Host = `<The node's static ip>`
   6. Tool Locations:
-    1. JAVA32_HOME=C:\Program Files (x86)\Java\jdk1.8.0_112
-    2. JAVA64_HOME=C:\Program Files\Java\jdk1.8.0_112
+    1. JAVA32_HOME=C:\Program Files (x86)\Java\jdk1.8.0_121
+    2. JAVA64_HOME=C:\Program Files\Java\jdk1.8.0_121
     3. GIT = C:\Program Files\Git\cmd\git.exe
 21. Install Jenkins slave
   1. Open the Node page (e.g. http://master.com/jenkins/computer/windows-slave/) in the guest browser.
