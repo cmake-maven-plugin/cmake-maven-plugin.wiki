@@ -39,10 +39,6 @@
 	allow-loopback-pinentry
 	EOF
 
-	sudo tee -a ~/.gnupg/gpg.conf <<EOF
-	pinentry-mode loopback
-	EOF
-
 	# Add github to trusted hosts: http://stackoverflow.com/a/29380765/14731
 	mkdir -p ~/.ssh
 	ssh-keyscan -t rsa github.com >> ~/.ssh/known_hosts
@@ -52,22 +48,24 @@
 7. Add a "Username with password" global credential in Jenkins with id "github". You can generate a Jenkins-specific password in Github using the "Personal access tokens" feature.
 8. Add the public key to Github, if you haven't already: https://help.github.com/articles/adding-a-new-ssh-key-to-your-github-account/
 9. Download JDK 8, 32-bit and 64-bit tar.gz packages from http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html
-10. Unpack into ~/jdk1.8.0_112 and run:
+10. Copy into guest and run:
 
 	```
+	tar -xvf jdk-8u121-linux-i586.tar.gz
+
 	# Source: http://askubuntu.com/questions/56104/how-can-i-install-sun-oracles-proprietary-java-jdk-6-7-8-or-jre/55960#55960
 	sudo mkdir -p /usr/lib/jvm
-	sudo mv ~/jdk1.8.0_112/ /usr/lib/jvm/jdk1.8.0_112
+	sudo mv ~/jdk1.8.0_121/ /usr/lib/jvm/jdk1.8.0_121
 
 	# Use a priority of 2000, otherwise OpenJDK installation will replace our symbolic links.
-	sudo update-alternatives --install "/usr/bin/java" "java" "/usr/lib/jvm/jdk1.8.0_112/bin/java" 2000
-	sudo update-alternatives --install "/usr/bin/javac" "javac" "/usr/lib/jvm/jdk1.8.0_112/bin/javac" 2000
-	sudo update-alternatives --install "/usr/bin/javaws" "javaws" "/usr/lib/jvm/jdk1.8.0_112/bin/javaws" 2000
+	sudo update-alternatives --install "/usr/bin/java" "java" "/usr/lib/jvm/jdk1.8.0_121/bin/java" 2000
+	sudo update-alternatives --install "/usr/bin/javac" "javac" "/usr/lib/jvm/jdk1.8.0_121/bin/javac" 2000
+	sudo update-alternatives --install "/usr/bin/javaws" "javaws" "/usr/lib/jvm/jdk1.8.0_121/bin/javaws" 2000
 
 	sudo chmod a+x /usr/bin/java
 	sudo chmod a+x /usr/bin/javac
 	sudo chmod a+x /usr/bin/javaws
-	sudo chown -R root:root /usr/lib/jvm/jdk1.8.0_112
+	sudo chown -R root:root /usr/lib/jvm/jdk1.8.0_121
 	```
 11. Add the following to any Maven project you wish to deploy/release to Maven Central:
 
@@ -119,8 +117,7 @@
 		</profile>
 	</profiles>
 	```
-12. Follow the instructions found at https://maven.apache.org/guides/mini/guide-encryption.html to create C:\Users\builds\.m2\settings-security.xml and add server id "gpg.passphrase" to C:\Users\builds\.m2\settings.xml
-settings.xml
+12. Follow the instructions found at https://maven.apache.org/guides/mini/guide-encryption.html to create ~/.m2/settings-security.xml and add server id "gpg.passphrase" to ~/.m2/settings.xml
 
 	```
 	<settings xmlns="http://maven.apache.org/SETTINGS/1.0.0"
