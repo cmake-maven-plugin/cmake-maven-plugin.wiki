@@ -12,7 +12,7 @@
   5. Uncheck "Power on this virtual machine after creation".
   6. Finish
   7. Right click on the created VM, Settings
-    1. Processors, Number of cores per processor = <the number of cores your computer has, minus one>
+    1. Processors, Number of cores per processor = `<the number of cores your computer has, minus one>`
     2. Network adapter = Bridged, replicate physical network connection state.
     3. In the options tab, VMWare Tools, Check "Synchronize guest time with host" and "Update automatically"
     4. Okay
@@ -159,7 +159,7 @@ settings.xml
   2. Remote root directory = c:\jenkins
   3. Leave "Labels" blank for now to prevent any jobs from running on it
   4. Launch method = Launch Agent via Java Web Start
-  5. Host = <The node's static ip>
+  5. Host = `<The node's static ip>`
   6. Tool Locations:
     1. JAVA32_HOME=C:\Program Files (x86)\Java\jdk1.8.0_112
     2. JAVA64_HOME=C:\Program Files\Java\jdk1.8.0_112
