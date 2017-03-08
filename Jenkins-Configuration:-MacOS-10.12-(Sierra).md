@@ -204,7 +204,6 @@ settings.xml
     5. Set "Label Expression" to "mac"
     6. Create prepare-slave.sh under ${JENKINS_HOME}/scripts/osx:
 		```
-		prepare-slave.sh
 		#!/bin/bash
 		/usr/bin/security unlock-keychain -p builds
 
