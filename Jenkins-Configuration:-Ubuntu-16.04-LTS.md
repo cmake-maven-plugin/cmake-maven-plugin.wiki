@@ -1,5 +1,5 @@
 1. You will need to repeat these instructions twice: once for 32-bit, and once for 64-bit.
-2. Download the ISOs from http://releases.ubuntu.com/16.04/ubuntu-16.04.2-server-i386.iso.torrent and http://releases.ubuntu.com/16.04/ubuntu-16.04.2-server-amd64.iso.torrent
+2. Download the ISOs from http://releases.ubuntu.com/16.04/ubuntu-16.04.2-desktop-i386.iso.torrent and http://releases.ubuntu.com/16.04/ubuntu-16.04.2-desktop-amd64.iso.torrent
 3. VMWare Workstation configuration
   1. Create a new virtual machine.
   2. Typical configuration.
@@ -15,9 +15,10 @@
     4. Okay
   9. Locate the VMX file on disk by hovering the mouse over the machine name
   10. Open the VMX file in a text editor.
-  11. Add **bios.bootdelay = 5000** to introduce a delay every time the machine boots up.
-  12. Save and close the file.
-  13. Boot the virtual machine and let VMWare complete the installation.
+  11. Add **cpuid.1.eax = "0000:0000:0000:0001:0000:0110:1010:0101"** to avoid a kernel panic ("Guest OS has disabled the CPU, Please power down or restart"). Source: http://askubuntu.com/a/841283/23678
+  12. Add **bios.bootdelay = 5000** to introduce a delay every time the machine boots up.
+  13. Save and close the file.
+  14. Boot the virtual machine and let VMWare complete the installation.
 4. Log into the system and run `sudo apt-get install openssh-server`
 5. Open an ssh connection and run:
 
@@ -31,7 +32,7 @@
 	sudo apt-get update
 	sudo apt-get upgrade -y
 
-	sudo apt-get install git -y
+	sudo apt-get install openssh-server git -y
 
 	# https://wiki.archlinux.org/index.php/GnuPG#Unattended_passphrase
         mkdir -p ~/.gnupg
