@@ -157,4 +157,4 @@ Type = Permanent Agent
   4. Launch method = Launch slave agents on Unix machines via SSH
   5. Host = `<The node's static ip>`
   6. Tool Locations:
-    1. JAVA_HOME=/usr/lib/jvm/jdk1.8.0_112
+    1. JAVA_HOME=/usr/lib/jvm/jdk1.8.0_121
