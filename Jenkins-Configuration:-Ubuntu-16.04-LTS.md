@@ -44,10 +44,11 @@
 	```
 5. Export GPG private key (used for signing releases): `gpg --export-secret-key -a "User Name" > private.key`
 6. Copy key into the guest (e.g. using `scp`), and run: `gpg --import private.key`
-7. Add a "Username with password" global credential in Jenkins with id "github". You can generate a Jenkins-specific password in Github using the "Personal access tokens" feature.
-8. Add the public key to Github, if you haven't already: https://help.github.com/articles/adding-a-new-ssh-key-to-your-github-account/
-9. Download JDK 8, 32-bit and 64-bit tar.gz packages from http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html
-10. Copy into guest and run:
+7. Delete the private key `rm private.key`
+8. Add a "Username with password" global credential in Jenkins with id "github". You can generate a Jenkins-specific password in Github using the "Personal access tokens" feature.
+9. Add the public key to Github, if you haven't already: https://help.github.com/articles/adding-a-new-ssh-key-to-your-github-account/
+10. Download JDK 8, 32-bit and 64-bit tar.gz packages from http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html
+11. Copy into guest and run:
 
 	```
 	tar -xvf jdk-8u121-linux-i586.tar.gz
@@ -66,7 +67,7 @@
 	sudo chmod a+x /usr/bin/javaws
 	sudo chown -R root:root /usr/lib/jvm/jdk1.8.0_121
 	```
-11. Add the following to any Maven project you wish to deploy/release to Maven Central:
+12. Add the following to any Maven project you wish to deploy/release to Maven Central:
 
 	```
 	<parent>
@@ -116,7 +117,7 @@
 		</profile>
 	</profiles>
 	```
-12. Follow the instructions found at https://maven.apache.org/guides/mini/guide-encryption.html to create ~/.m2/settings-security.xml and add server id "gpg.passphrase" to ~/.m2/settings.xml
+13. Follow the instructions found at https://maven.apache.org/guides/mini/guide-encryption.html to create ~/.m2/settings-security.xml and add server id "gpg.passphrase" to ~/.m2/settings.xml
 
 	```
 	<settings xmlns="http://maven.apache.org/SETTINGS/1.0.0"
@@ -142,11 +143,11 @@
 	</servers>
 	</settings>
 	```
-13. Assign the VM a static IP (e.g. configure the router to assign its mac address to a static DHCP address)
-14. Mark this node temporarily offline in Jenkins to prevent it from creating new files.
-15. Clean up any temporary files (e.g. ~/Downloads, ~/.jenkins, Trash can), reboot the OS once (to clear the temporary directory), then shut down and create a VM snapshot. This will shrink the snapshot size.
-16. Maven configuration → Global Tool Configuration → Git → Install automatically → shell command → label = "linux", command = "sudo apt-get install git -y", Tool home = "/usr/bin/git"
-17. Create a new Node in Jenkins
+14. Assign the VM a static IP (e.g. configure the router to assign its mac address to a static DHCP address)
+15. Mark this node temporarily offline in Jenkins to prevent it from creating new files.
+16. Clean up any temporary files (e.g. ~/Downloads, ~/.jenkins, Trash can), reboot the OS once (to clear the temporary directory), then shut down and create a VM snapshot. This will shrink the snapshot size.
+17. Maven configuration → Global Tool Configuration → Git → Install automatically → shell command → label = "linux", command = "sudo apt-get install git -y", Tool home = "/usr/bin/git"
+18. Create a new Node in Jenkins
 Type = Permanent Agent
   1. Remote root directory = /home/builds/.jenkins
   2. On 32-bit VM
